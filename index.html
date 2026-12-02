@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossos 3 Meses ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #e9d9c7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+}
+
+.paper {
+    background-color: #fffdf5;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 34px,
+        #b7d3e7 35px,
+        transparent 36px
+    );
+    padding: 45px 25px 50px 48px;
+    min-height: 650px;
+    box-shadow: 3px 8px 25px #0002;
+    position: relative;
+    transform: rotate(-1deg);
+    border-radius: 2px;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 1px;
+    background: #e9a4a4;
+}
+
+.paper::after {
+    content: "♥";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 22px;
+    color: #df8b9a;
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 37px;
+    color: #a64d65;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.date {
+    font-family: 'Patrick Hand', cursive;
+    text-align: center;
+    color: #9b7777;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+#letter {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    line-height: 36px;
+    color: #443b3b;
+    white-space: pre-wrap;
+    min-height: 400px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 23px;
+    background: #a64d65;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.signature {
+    font-family: 'Caveat', cursive;
+    font-size: 29px;
+    text-align: right;
+    color: #a64d65;
+    margin-top: 25px;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.signature.show {
+    opacity: 1;
+}
+
+.controls {
+    text-align: center;
+    margin-top: 25px;
+}
+
+button {
+    background: #b75f75;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+    box-shadow: 0 3px 8px #0002;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d77b91;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .paper {
+        padding-left: 43px;
+        padding-right: 17px;
+    }
+
+    #letter {
+        font-size: 21px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="paper">
+
+        <h1>Para o meu amor ❤️</h1>
+
+        <div class="date">
+            3 meses da nossa história...
+        </div>
+
+        <div id="letter"></div>
+        <span class="cursor" id="cursor"></span>
+
+        <div class="signature" id="signature">
+            Com todo meu amor, sempre. ❤️
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="toggleMusic()" id="musicButton">
+            🎵 Tocar música
+        </button>
+
+        <button onclick="restartLetter()">
+            💌 Ler novamente
+        </button>
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="audio/romantica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const message = `Meu amor,
+
+Hoje completamos 3 meses de namoro, e eu queria encontrar uma maneira especial de te lembrar o quanto você significa para mim.
+
+Pode parecer pouco tempo para algumas pessoas, mas para mim esses três meses representam o começo de algo muito especial.
+
+Eu não sei exatamente o que o futuro reserva para nós, mas existe uma coisa que eu sei: quero continuar vivendo essa história ao seu lado.
+
+Quero estar presente nos seus dias bons e também naqueles em que tudo parecer difícil.
+
+Quero continuar descobrindo seus detalhes, conhecendo cada pedacinho de você, compartilhando risadas, criando novas lembranças e encontrando motivos para sorrir juntos.
+
+Não prometo que todos os dias serão perfeitos. Prometo que vou me esforçar para cuidar do nosso amor, respeitar você, conversar quando algo não estiver bem e nunca deixar de valorizar aquilo que estamos construindo.
+
+Quero que esses três meses sejam apenas o primeiro capítulo de uma história muito maior.
+
+Que venham mais meses, mais anos, mais sonhos, mais abraços e incontáveis momentos juntos.
+
+Se eu pudesse escolher novamente, escolheria conhecer você, escolheria viver tudo isso e escolheria continuar tentando fazer dar certo.
+
+Obrigado por fazer parte da minha vida.
+
+Feliz 3 meses de nós dois.
+
+Eu te amo. ❤️`;
+
+let index = 0;
+let typing = false;
+let interval;
+
+const letter = document.getElementById("letter");
+const cursor = document.getElementById("cursor");
+const signature = document.getElementById("signature");
+
+function writeLetter() {
+
+    if (typing) return;
+
+    typing = true;
+    index = 0;
+
+    letter.textContent = "";
+    signature.classList.remove("show");
+    cursor.style.display = "inline-block";
+
+    clearInterval(interval);
+
+    interval = setInterval(() => {
+
+        if (index < message.length) {
+
+            letter.textContent += message.charAt(index);
+            index++;
+
+        } else {
+
+            clearInterval(interval);
+            typing = false;
+            cursor.style.display = "none";
+            signature.classList.add("show");
+
+        }
+
+    }, 65);
+}
+
+function restartLetter() {
+    clearInterval(interval);
+    typing = false;
+    writeLetter();
+}
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+            await music.play();
+            musicButton.textContent = "⏸ Pausar música";
+        } catch (error) {
+            musicButton.textContent = "Não foi possível tocar";
+        }
+
+    } else {
+
+        music.pause();
+        musicButton.textContent = "🎵 Tocar música";
+
+    }
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 1300);
+
+writeLetter();
+
+</script>
+
+</body>
+</html>
